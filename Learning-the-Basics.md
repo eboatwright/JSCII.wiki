@@ -1,4 +1,3 @@
-:construction: Under construction! :construction:
 <h1>Learning the Basics</h1>
 I know this looks really long, but don't be overwhelmed! I've tried to split all the different topics into bite-sized sections.<br>
 You've got this! :smile:
@@ -377,7 +376,9 @@ So this is *basically* an overhaul of the PlayerController, so let's cover it ag
 First, we create a direction vector2, and modify that with the keyboard input instead of directly controlling the Entity's position.<br>
 Next, we create a MoveAction() with the Entity that this component belongs to, the level, and the direction the player wants to move.<br>
 
-Then, we *immediately* perform that action. An Action can be performed as many times as you want, though it will use the same parameters.<br><br>
+Then, we *immediately* perform that action. An Action can be performed as many times as you want, though it will use the same parameters.<br>
+
+Also, something that you should know about the MoveAction, is that it will *only* recognize something as a wall, if the tile has the tag "solid". So, double-check that and make sure you have that. :)
 
 And that's the end of this tutorial! Props to you if you made it all the way through, and I hope you like JSCII! More tutorials, and documentation are coming soon, so stay tuned!
 
