@@ -155,7 +155,7 @@ render = function() {
 }
 ```
 
-<h2>Level and Components</h2>
+<h2>Level</h2>
 Now, if you made an entire game doing everything like this, it would get cluttered *very* fast.<br>
 So, how do we fix it? In JSCII, we use a *Level*.<br>
 It's like a Scene in Unity or Godot, but it's called a Level because it handles other stuff too.<br><br>
@@ -190,17 +190,68 @@ Next, we need to do something in the Player Entity. The init(), update() and ren
 ```
 class Player extends Entity {
     ...
+    init(level) {
+    }
+
     update(level) {
         ...
 
-    ...
     render(level) {
         ...
 ```
 
+<h2>Components</h2>
+So *now* if we tried to make a game with this... it would still be pretty cluttered.<br>
+So what else can we do? **Components**. Components are things we can add to Entities, to add more functionality. So, what functionality do we have? Player movement. So, let's make a PlayerController component!<br><br>
 
+```
+class PlayerController extends Component {
+    constructor(entity) {
+        super(entity);
+    }
+
+    update(level) {
+	if(keyDown("ArrowUp"))
+	    this.entity.position.y -= 1;
+	if(keyDown("ArrowDown"))
+	    this.entity.position.y += 1;
+	if(keyDown("ArrowLeft"))
+            this.entity.position.x -= 1;
+	if(keyDown("ArrowRight"))
+	    this.entity.position.x += 1;
+    }
+}
+```
+
+Each component takes in what entity it is attached to. Then, it passes it to the super() and the Component class will handle it.<br>
+Components also have an init(), update() and render(), though just like Entity, you don't have to use them all.<br><br>
+
+So how do we add Components to Entities? You might be thinking. Well, this is how!<br><br>
+
+```
+class Player extends Entity {
+    constructor(position = vZero()) {
+        super("player", position, ["player"]);
+        this.controller = new PlayerController(this);
+        this.renderer = new CharRenderer(this, "default", AT, WHITE, BLACK);
+    }
+    ...
+    update(level) {
+        this.controller.update(level);
+    }
+    
+    render(level) {
+        this.renderer.render(level);
+    }
+}
+```
+
+We just add it as a property of the Entity! JSCII also comes with a CharRenderer Component, so we add that to the Player too.<br>
+The CharRenderer takes 5 parameters. Entity, RenderLayer, Char, Foreground Color, and Background Color. The render layer is initialized in the Level when you create a new one. Although, you'll notice, that we didn't pass anything through. That's because, Level has 3 default render layers. Default, lighting, and ui. (It renders in the order: default first, then lighting, then ui. So UI is on top, and default is on bottom)
 
 <h2>Tilemap</h2>
+
+<h2>Collisions and Actions</h2>
 
 ***
 
