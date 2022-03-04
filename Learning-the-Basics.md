@@ -4,10 +4,12 @@
 If you haven't installed JSCII already, follow the instructions <a href="https://github.com/eboatwright/JSCII/wiki/Getting-Started">here</a>.
 
 <h2>Basic Game Loop</h2>
-In your game's JavaScript file, override the init(), update(), and render() functions<br><br>
+In your game's JavaScript file, override the init(), update(), and render() functions<br>
+Note that, init() has to return true at the end<br><br>
 
 ```
 init = function() {
+    return true;
 }
 
 update = function() {
@@ -31,8 +33,122 @@ render = function() {
 This will render an @ at the tile coordinates 5, 5 with a white color, on a black background.<br>
 (Check the constants.js file / section for all the characters)
 
-<h2></h2>
-:construction: Under construction! :construction:
+<h2>Player Movement and Input</h2>
+For player movement, we'll make a variable called playerPosition at the top of our script.<br><br>
+
+```
+var playerPosition = vector2(5, 5);
+```
+
+We'll then, check for keyboard input in update()<br><br>
+
+```
+update = function() {
+    if(keyDown("ArrowUp"))
+        playerPosition.y -= 1;
+    if(keyDown("ArrowDown"))
+        playerPosition.y += 1;
+    if(keyDown("ArrowLeft"))
+        playerPosition.x -= 1;
+    if(keyDown("ArrowRight"))
+        playerPosition.x += 1;
+}
+```
+
+Then, in render() we'll change the render position to playerPosition.<br><br>
+
+```
+render = function() {
+    FONT.renderChar(AT, playerPosition.x, playerPosition.y, WHITE, BLACK);
+}
+```
+
+<h2>Entities and Components</h2>
+So. Let's refactor our script to use JSCII's Entities and Components.<br><br>
+
+First, let's make an Entity for the player.<br><br>
+
+```
+class Player extends Entity {
+    constructor(position = vZero()) {
+        super("player", position, ["player"]);
+    }
+
+    update() {
+    }
+
+    render() {
+    }
+}
+```
+
+You'll notice, that this isn't a *typical* Entity system. That's the idea. JSCII uses what I like to call a *Pseudo*-ECS.<br>
+You'll also notice, the little `vZero()` That's shorthand for vector2(0, 0).
+The super() call, has 3 parameters. ID, Position, and Tags. It's always a good idea, (and required with some "engine" features of JSCII) that the player has a "player" tag. Let's continue with the update() and render() functions.<br><br>
+
+```
+update() {
+    if(keyDown("ArrowUp"))
+        this.position.y -= 1;
+    if(keyDown("ArrowDown"))
+	this.position.y += 1;
+    if(keyDown("ArrowLeft"))
+	this.position.x -= 1;
+    if(keyDown("ArrowRight"))
+	this.position.x += 1;
+}
+```
+
+This checks for the up, down, left and right cursor / arrow keys, and move's the entity accordingly.<br>
+Now for rendering.<br><br>
+
+```
+render(level) {
+    FONT.renderChar(AT, this.position.x, this.position.y, WHITE, BLACK);
+}
+```
+
+Now let's refactor the rest of the code! Here's the finished code so far.<br><br>
+
+```
+class Player extends Entity {
+    constructor(position = vZero()) {
+        super("player", position, ["player"]);
+    }
+
+    update() {
+        if(keyDown("ArrowUp"))
+            this.position.y -= 1;
+        if(keyDown("ArrowDown"))
+    	    this.position.y += 1;
+        if(keyDown("ArrowLeft"))
+	    this.position.x -= 1;
+        if(keyDown("ArrowRight"))
+	    this.position.x += 1;
+    }
+
+    render() {
+        FONT.renderChar(AT, this.position.x, this.position.y, WHITE, BLACK);
+    }
+}
+
+var player;
+
+init = function() {
+    player = new Player(vector2(5, 5));
+    return true;
+}
+
+update = function() {
+    player.update();
+}
+
+render = function() {
+    player.render();
+}
+```
+
+<h2>Level</h2>
 
 ***
 
