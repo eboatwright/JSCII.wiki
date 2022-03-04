@@ -4,8 +4,8 @@
 If you haven't installed JSCII already, follow the instructions <a href="https://github.com/eboatwright/JSCII/wiki/Getting-Started">here</a>.
 
 <h2>Basic Game Loop</h2>
-In your game's JavaScript file, override the init(), update(), and render() functions<br>
-Note that, init() has to return true at the end<br><br>
+In your game's JavaScript file, override the init(), update(), and render() functions.<br>
+Note that init() has to return true at the end.<br><br>
 
 ```
 init = function() {
@@ -63,7 +63,7 @@ render = function() {
 }
 ```
 
-<h2>Entities and Components</h2>
+<h2>Entities</h2>
 So. Let's refactor our script to use JSCII's Entities and Components.<br><br>
 
 First, let's make an Entity for the player.<br><br>
@@ -72,6 +72,9 @@ First, let's make an Entity for the player.<br><br>
 class Player extends Entity {
     constructor(position = vZero()) {
         super("player", position, ["player"]);
+    }
+
+    init() {
     }
 
     update() {
@@ -116,6 +119,9 @@ class Player extends Entity {
         super("player", position, ["player"]);
     }
 
+    init() {
+    }
+
     update() {
         if(keyDown("ArrowUp"))
             this.position.y -= 1;
@@ -136,6 +142,7 @@ var player;
 
 init = function() {
     player = new Player(vector2(5, 5));
+    player.init();
     return true;
 }
 
@@ -148,7 +155,52 @@ render = function() {
 }
 ```
 
-<h2>Level</h2>
+<h2>Level and Components</h2>
+Now, if you made an entire game doing everything like this, it would get cluttered *very* fast.<br>
+So, how do we fix it? In JSCII, we use a *Level*.<br>
+It's like a Scene in Unity or Godot, but it's called a Level because it handles other stuff too.<br><br>
+
+Let's incorporate this into our little game.<br><br>
+
+```
+var level;
+
+...
+
+init = function() {
+    level = new Level();
+    level.addEntity(new Player(vector2(5, 5)));
+    level.init();
+    return true;
+}
+
+update = function() {
+    level.update();
+}
+
+render = function() {
+    level.render();
+}
+```
+
+We start out, by removing the player variable, and making a variable named level. Then, we create it in the init function, (I do this so that if you need to restart the game, you can just call init()) then we call level.init(), level.update() and level.render() in init(), update() and render().<br><br>
+
+Next, we need to do something in the Player Entity. The init(), update() and render() functions of an Entity, actually get level as a parameter! Let's add that.<br><br>
+
+```
+class Player extends Entity {
+    ...
+    update(level) {
+        ...
+
+    ...
+    render(level) {
+        ...
+```
+
+
+
+<h2>Tilemap</h2>
 
 ***
 
