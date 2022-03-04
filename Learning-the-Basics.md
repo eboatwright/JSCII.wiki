@@ -1,5 +1,8 @@
 :construction: Under construction! :construction:
 <h1>Learning the Basics</h1>
+I know this looks really long, but don't be overwhelmed! I've tried to split all the different topics into bite-sized sections.<br>
+You've got this! :smile:
+
 <h2>Installation</h2>
 If you haven't installed JSCII already, follow the instructions <a href="https://github.com/eboatwright/JSCII/wiki/Getting-Started">here</a>.
 
