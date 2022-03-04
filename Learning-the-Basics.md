@@ -349,7 +349,37 @@ Then, we pass a tilemap straight through! We're inputing 3 parameters into Tilem
 And just like that, Level handles everything for us! (How handy! ;))
 
 <h2>Collisions and Actions</h2>
-:construction: Under construction! :construction:
+You might try it out, and notice that the wall doesn't stop the player! So let's implement collisions with JSCII's built in Actions!<br>
+
+An Action, (Just like Entity and Component) is a class that you extend to make your own. JSCII comes with a *basic* MoveAction that you can use for simple prototypes, that handles tilemap collisions!<br>
+Let's implement that.<br><br>
+
+```
+class PlayerController extends Component {
+    ...
+    update(level) {
+        var direction = vector2(0, 0);
+        if(keyDown("ArrowUp"))
+            direction.y -= 1;
+        if(keyDown("ArrowDown"))
+            direction.y += 1;
+        if(keyDown("ArrowLeft"))
+            direction.x -= 1;
+        if(keyDown("ArrowRight"))
+            direction.x += 1;
+
+        new MoveAction(this.entity, level, direction).perform();
+    }
+}
+```
+
+So this is *basically* an overhaul of the PlayerController, so let's cover it again.<br>
+First, we create a direction vector2, and modify that with the keyboard input instead of directly controlling the Entity's position.<br>
+Next, we create a MoveAction() with the Entity that this component belongs to, the level, and the direction the player wants to move.<br>
+
+Then, we *immediately* perform that action. An Action can be performed as many times as you want, though it will use the same parameters.<br><br>
+
+And that's the end of this tutorial! Props to you if you made it all the way through, and I hope you like JSCII! More tutorials, and documentation are coming soon, so stay tuned!
 
 ***
 
