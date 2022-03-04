@@ -380,6 +380,8 @@ Then, we *immediately* perform that action. An Action can be performed as many t
 
 Also, something that you should know about the MoveAction, is that it will *only* recognize something as a wall, if the tile has the tag "solid". So, double-check that and make sure you have that. :)
 
+
+<h2>End</h2>
 And that's the end of this tutorial! Props to you if you made it all the way through, and I hope you like JSCII! More tutorials, and documentation are coming soon, so stay tuned!
 
 ***
