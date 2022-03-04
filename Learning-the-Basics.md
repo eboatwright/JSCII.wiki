@@ -311,6 +311,42 @@ render = function() {
 ```
 
 <h2>Tilemap</h2>
+Our game is looking a little empty. So, let's add a tilemap!<br>
+Adding a Tilemap, is very easy in JSCII, because the Level class handles it all for you!<br><br>
+
+```
+// If you haven't read the past sections, look at those to get some context :)
+
+const TILESET = [
+    new Tile(SPACE, BLACK, BLACK, []),
+    new Tile(PERIOD, MID_DARK_GREEN, BLACK, []),
+    new Tile(HASH, MID_GRAY, DARK_GRAY, ["solid"]),
+];
+
+...
+    var tiles = [
+        [0, 1, 0, 1, 0],
+        [0, 2, 0, 0, 0],
+        [1, 2, 2, 1, 1],
+        [1, 0, 1, 1, 1],
+        [0, 0, 1, 0, 0],
+    ];
+    level = new Level(["default"], new Tilemap("tilemap", TILESET, tiles));
+...
+```
+
+So, we start off by making a constant, TILESET. This keeps track of *all* the different tiles in our game.<br>
+Tile takes in 4 parameters. Char, Foreground Color, Background Color, and Tags.<br>
+(Notice, that the last one has a "solid" tag)<br>
+So, these tiles represent: empty space, grass, and a wall.<br><br>
+
+Next, is the tiles. (I'm only using a 5x5 tilemap for simplicity's sake, but you can make yours as big as you want)<br>
+You're probably wondering what the numbers mean. Well, each number is the index of the Tile it represents. So, the 0 is the first one, 1 is the second, and 2 is the third!<br><br>
+
+Then you'll notice that the level is different now. I'm passing in only 1 render layer, (default) for simplicity, because we don't have any UI. (Maybe in a future tutorial ;))<br>
+Then, we pass a tilemap straight through! We're inputing 3 parameters into Tilemap: ID, tileset, and tiles. (Tilemap also has other parameters, but we're only using these 3).<br><br>
+
+And just like that, Level handles everything for us! (How handy! ;))
 
 <h2>Collisions and Actions</h2>
 
