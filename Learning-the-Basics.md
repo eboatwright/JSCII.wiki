@@ -87,7 +87,7 @@ class Player extends Entity {
 }
 ```
 
-You'll notice, that this isn't a *typical* Entity system. That's the idea. JSCII uses what I like to call a *Pseudo*-ECS.<br>
+JSCII's Entity and Component system, is *pretty* clean I think :) (Let me know what you think)<br>
 You'll also notice, the little `vZero()` That's shorthand for vector2(0, 0).
 The super() call, has 3 parameters. ID, Position, and Tags. It's always a good idea, (and required with some "engine" features of JSCII) that the player has a "player" tag. Let's continue with the update() and render() functions.<br><br>
 
